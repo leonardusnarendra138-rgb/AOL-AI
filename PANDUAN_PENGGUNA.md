@@ -14,6 +14,17 @@ Fokusly adalah MVP untuk topik digital psychology: distraction. Aplikasi membaca
 8. Pilih **Sesi Fokus** untuk mendemonstrasikan timer serta daftar langkah belajar.
 9. Hentikan server dengan `Ctrl+C` di terminal.
 
+### Langkah pengujian manual
+
+1. Pastikan beranda menampilkan jumlah baris data dan model utama.
+2. Di **Cek Distraksi**, jalankan dua atau tiga profil demo yang berbeda. Catat perubahan risiko, probabilitas, dan kontribusi fitur.
+3. Turunkan ambang pengingat sampai di bawah indeks yang tampil, lalu pastikan peringatan muncul. Naikkan lagi ambangnya dan pastikan peringatan menyesuaikan.
+4. Di **Lab AI**, bandingkan tiga algoritma dan lihat confusion matrix untuk Logistic Regression.
+5. Di **Sesi Fokus**, mulai timer, jeda, lanjutkan, lalu tambahkan dan centang satu tugas.
+6. Hentikan server menggunakan `Ctrl+C`.
+
+Untuk menguji lewat alamat lokal tetap tanpa membuka browser otomatis, jalankan `python distraction_tracker.py --no-browser --port 5050`, lalu kunjungi `http://127.0.0.1:5050`.
+
 ## Menjelaskan model saat presentasi
 
 ### Masalah dan solusi

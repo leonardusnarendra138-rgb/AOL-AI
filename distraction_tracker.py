@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import secrets
 import threading
@@ -118,17 +119,22 @@ def demo():
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Fokusly — aplikasi lokal untuk demo risiko paparan digital")
+    parser.add_argument("--port", type=int, default=5000, help="port lokal (gunakan 0 untuk memilih port otomatis)")
+    parser.add_argument("--no-browser", action="store_true", help="jalankan server tanpa membuka browser otomatis")
+    args = parser.parse_args()
     if not UI_PATH.exists():
         raise SystemExit(f"File antarmuka tidak ditemukan: {UI_PATH}")
     if not DATASET_PATH.exists():
         raise SystemExit(f"Dataset tidak ditemukan: {DATASET_PATH}")
     load_artifacts()
-    server = make_server(HOST, 0, app, threaded=True)
+    server = make_server(HOST, args.port, app, threaded=True)
     url = f"http://{HOST}:{server.server_port}/"
     print("\nFOCUSLY • Distraction Awareness Studio")
     print(f"Aplikasi berjalan di: {url}")
     print("Lokal di komputer ini. Tekan Ctrl+C di terminal untuk berhenti.\n")
-    threading.Timer(0.5, lambda: webbrowser.open(url)).start()
+    if not args.no_browser:
+        threading.Timer(0.5, lambda: webbrowser.open(url)).start()
     try:
         server.serve_forever()
     except KeyboardInterrupt:

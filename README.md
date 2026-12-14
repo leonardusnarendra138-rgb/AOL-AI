@@ -30,6 +30,23 @@ Saat model belum tersedia, aplikasi melatihnya dari CSV pada peluncuran pertama.
 python train_model.py
 ```
 
+## Pengujian manual
+
+1. Jalankan `python distraction_tracker.py` dan pastikan dashboard terbuka serta menampilkan dataset 20.000 baris.
+2. Buka **Cek Distraksi**, pilih profil demo yang berbeda, dan tekan **Analisis pola**. Pastikan indeks, probabilitas kelas, peringatan, dan alasan model tampil.
+3. Geser ambang pengingat. Peringatan seharusnya berubah saat skor melewati ambang pilihan.
+4. Buka **Lab AI**. Periksa tabel tiga algoritma, confusion matrix model utama, dan catatan bahwa skor mengukur label proxy.
+5. Buka **Sesi Fokus**, pilih timer 5 menit, lalu mulai/jeda. Coba tambah dan centang tugas.
+6. Hentikan server dengan `Ctrl+C` di terminal.
+
+Untuk menjalankan server tanpa membuka browser otomatis (misalnya saat pengujian manual):
+
+```powershell
+python distraction_tracker.py --no-browser --port 5050
+```
+
+Buka `http://127.0.0.1:5050` di browser.
+
 ## Cara kerja AI
 
 - Dataset tidak memiliki label gangguan fokus yang diamati langsung. Karena itu proyek mendefinisikan skor proxy secara terbuka: media sosial + YouTube + gaming + 0,35 × pemakaian HP − 0,35 × jam belajar. Tiga kelas dibentuk dari tertile skor tersebut. Ini mengukur paparan digital relatif, bukan gangguan fokus aktual.
