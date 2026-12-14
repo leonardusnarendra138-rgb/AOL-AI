@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distraction Tracker</title>
+<style>
+:root{
+  --bg:#e9eef2; --panel:#ffffff; --side:#f4f7fa; --ink:#14202b; --muted:#566574; --line:#d3dce4;
+  --accent:#2c4bd1; --accent-ink:#ffffff; --field:#ffffff;
+  --ok:#1b8558; --mid:#a56a00; --hi:#c93636;
+  --ok-bar:#2fa874; --mid-bar:#e2a21a; --hi-bar:#d94b4b;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#10161c; --panel:#18212a; --side:#1d2832; --ink:#e8eef3; --muted:#9aabb9; --line:#2c3a46;
+    --accent:#7c93ff; --accent-ink:#0e1530; --field:#111a22;
+    --ok:#4fd197; --mid:#f0b84a; --hi:#ff7b7b;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
+.wrap{max-width:1060px;margin:0 auto;padding:28px 20px 44px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+h1{margin:0;font:700 28px/1.1 var(--sans);letter-spacing:-.01em}
+header p{margin:6px 0 0;color:var(--muted);max-width:56ch}
+.conn{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.conn[data-s="on"] .dot{background:var(--ok-bar)}
+.conn[data-s="off"] .dot{background:var(--hi-bar)}
+
+.panel{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:var(--panel);
+  border:1px solid var(--line);border-radius:14px}
+.form{padding:22px 26px 24px;border-radius:14px 0 0 14px}
+.result{background:var(--side);border-left:1px solid var(--line);padding:22px 26px 24px;border-radius:0 14px 14px 0}
+.result-in{position:sticky;top:20px}
+
+.grp{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 6px}
+.grp h2{margin:0;font:600 17px/1.3 var(--sans)}
+.grp .sum{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.grp .sum b{color:var(--ink)}
+.note{margin:0 0 4px;font-size:13px;color:var(--muted)}
+.gap{height:16px}
+
+.row{padding:8px 0 6px;border-top:1px solid var(--line)}
+.grp + .row,.note + .row{border-top:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top label{font-size:15px}
+.num{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:14px}
+input[type=number]{width:74px;padding:6px 8px;font:inherit;font-variant-numeric:tabular-nums;text-align:right;
+  color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px}
+input[type=range]{width:100%;margin:6px 0 0;accent-color:var(--accent)}
+.row.bad input[type=number]{border-color:var(--hi)}
+.err{font-size:13px;color:var(--hi);margin-top:2px}
+.err:empty{display:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border-radius:10px;padding:11px 18px;border:1px solid var(--line);
+  background:transparent;color:var(--ink)}
+button.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600;flex:1 1 150px}
+button:hover:enabled{filter:brightness(1.06)}
+button:disabled{opacity:.5;cursor:default}
+button.quiet{border-color:transparent;color:var(--muted);padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+
+.empty{color:var(--muted)}
+.empty .big{font:400 30px/1.2 var(--serif);margin:0 0 10px}
+.verdict{margin:0;font:700 clamp(34px,5vw,46px)/1.05 var(--serif);letter-spacing:-.01em}
+.result[data-l="rendah"] .verdict{color:var(--ok)}
+.result[data-l="sedang"] .verdict{color:var(--mid)}
+.result[data-l="tinggi"] .verdict{color:var(--hi)}
+.conf{margin:10px 0 0;color:var(--muted);font-size:15px}
+.bar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--line);margin:16px 0 6px}
+.bar span{display:block;height:100%}
+.bar .rendah{background:var(--ok-bar)}.bar .sedang{background:var(--mid-bar)}.bar .tinggi{background:var(--hi-bar)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.saran{margin:18px 0 0;font-size:16px;max-width:52ch}
+.why{margin:22px 0 0}
+.why h3{margin:0 0 8px;font:600 15px/1.3 var(--sans)}
+.why ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.why li{counter-increment:s;position:relative;padding:5px 0 5px 30px;font-size:14px;font-variant-numeric:tabular-nums}
+.why li::before{content:counter(s);position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:50%;
+  border:1px solid var(--line);background:var(--panel);font-size:12px;line-height:18px;text-align:center;color:var(--muted)}
+.why li::after{content:"";position:absolute;left:10px;top:27px;bottom:-5px;width:1px;background:var(--line)}
+.why li:last-child::after{display:none}
+.banner{display:none;margin:0 0 14px;padding:10px 14px;border-radius:10px;background:var(--hi);color:#fff;font-size:15px}
+.banner.show{display:block}
+[hidden]{display:none!important}
+
+@media (max-width:820px){
+  .panel{grid-template-columns:minmax(0,1fr)}
+  .form{border-radius:14px 14px 0 0}
+  .result{border-left:0;border-top:1px solid var(--line);border-radius:0 0 14px 14px}
+  .result-in{position:static}
+}
+@media (prefers-reduced-motion:no-preference){
+  .bar span{transition:width .35s ease}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Distraction Tracker</h1>
+      <p>Isi lima kebiasaan harianmu. Pohon keputusan memperkirakan tingkat distraksimu dan menunjukkan alasannya.</p>
+    </div>
+    <div class="conn" id="conn" data-s="wait"><span class="dot"></span><span id="connTxt">Menghubungkan ke program</span></div>
+  </header>
+
+  <div class="banner" id="banner" role="alert"></div>
+
+  <main class="panel">
+    <section class="form" aria-label="Kebiasaan harian">
+      <div id="formBody"></div>
+      <div class="actions">
+        <button class="main" id="btnPredict" type="button" disabled>Prediksi tingkat distraksi</button>
+        <button id="btnReset" type="button" disabled>Isi ulang contoh</button>
+      </div>
+    </section>
+
+    <section class="result" id="result" data-l="" aria-live="polite" aria-label="Hasil prediksi">
+      <div class="result-in">
+        <div class="empty" id="empty">
+          <p class="big">Belum ada hasil</p>
+          <p>Atur kebiasaan di sebelah kiri, lalu tekan Prediksi. Setelah itu hasilnya ikut berubah saat kamu menggeser isian.</p>
+        </div>
+        <div id="out" hidden>
+          <p class="verdict" id="verdict"></p>
+          <p class="conf" id="conf"></p>
+          <div class="bar" id="bar" role="img" aria-label="Sebaran label pada data latih di cabang pohon ini"></div>
+          <div class="legend" id="legend"></div>
+          <p class="saran" id="saran"></p>
+          <div class="why">
+            <h3>Alasan model</h3>
+            <ol id="why"></ol>
+          </div>
+        </div>
+        <div class="actions" style="margin-top:20px">
+          <button class="quiet" id="btnQuit" type="button" disabled>Keluar dari program</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+var TOKEN = "__TOKEN__";
+var $ = function (id) { return document.getElementById(id); };
+var nf = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 2 });
+var pf = new Intl.NumberFormat("id-ID", { style: "percent", maximumFractionDigits: 0 });
+var NAMA = { rendah: "rendah", sedang: "sedang", tinggi: "tinggi" };
+
+var fitur = [], inputs = {}, ranges = {}, rows = {}, errs = {};
+var live = false, timer = null, dead = false, info = null, beat = null, bobot = {};
+
+function api(path, body) {
+  return fetch(path, {
+    method: body ? "POST" : "GET",
+    headers: { "x-token": TOKEN, "content-type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined
+  }).then(function (r) {
+    return r.json().then(function (j) { return { ok: r.ok, data: j }; });
+  });
+}
+
+function setConn(state, text) {
+  $("conn").dataset.s = state;
+  $("connTxt").textContent = text;
+}
+function setBanner(text) {
+  var b = $("banner");
+  b.textContent = text || "";
+  b.classList.toggle("show", !!text);
+}
+function lockAll(lock) {
+  ["btnPredict", "btnReset", "btnQuit"].forEach(function (id) { $(id).disabled = lock; });
+}
+function disconnected(msg) {
+  if (dead) return;
+  dead = true;
+  setConn("off", "Terputus");
+  setBanner(msg || "Program di terminal sudah berhenti. Jalankan lagi menu 4, lalu muat ulang halaman ini.");
+  lockAll(true);
+}
+
+function mkRow(f) {
+  var row = document.createElement("div");
+  row.className = "row";
+  var top = document.createElement("div");
+  top.className = "top";
+  var label = document.createElement("label");
+  label.htmlFor = "in-" + f.col;
+  label.textContent = f.nama;
+  var num = document.createElement("div");
+  num.className = "num";
+  var inp = document.createElement("input");
+  inp.type = "number"; inp.id = "in-" + f.col;
+  inp.min = f.min; inp.max = f.max; inp.step = f.step; inp.value = f["default"];
+  inp.inputMode = "decimal";
+  var unit = document.createElement("span");
+  unit.textContent = f.satuan === "skala" ? "dari " + f.max : f.satuan;
+  num.appendChild(inp); num.appendChild(unit);
+  top.appendChild(label); top.appendChild(num);
+  var rg = document.createElement("input");
+  rg.type = "range"; rg.min = f.min; rg.max = f.max; rg.step = f.step; rg.value = f["default"];
+  rg.setAttribute("aria-label", f.nama);
+  var er = document.createElement("div");
+  er.className = "err"; er.id = "err-" + f.col;
+  row.appendChild(top); row.appendChild(rg); row.appendChild(er);
+  inputs[f.col] = inp; ranges[f.col] = rg; rows[f.col] = row; errs[f.col] = er;
+
+  rg.addEventListener("input", function () { inp.value = rg.value; onChange(); });
+  inp.addEventListener("input", function () {
+    var v = parseFloat(String(inp.value).replace(",", "."));
+    if (isFinite(v)) rg.value = Math.min(f.max, Math.max(f.min, v));
+    onChange();
+  });
+  inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); predict(); } });
+  return row;
+}
+
+function build(data) {
+  info = data;
+  bobot = data.bobot || {};
+  fitur = data.fitur;
+  var body = $("formBody");
+  var groups = [
+    { key: "hiburan", title: "Waktu hiburan digital" },
+    { key: "lain", title: "Belajar dan pemakaian HP" }
+  ];
+  groups.forEach(function (g, gi) {
+    if (gi > 0) { var gap = document.createElement("div"); gap.className = "gap"; body.appendChild(gap); }
+    var head = document.createElement("div");
+    head.className = "grp";
+    var h = document.createElement("h2"); h.textContent = g.title;
+    head.appendChild(h);
+    if (g.key === "hiburan") {
+      var sum = document.createElement("span");
+      sum.className = "sum"; sum.id = "sum";
+      head.appendChild(sum);
+    }
+    body.appendChild(head);
+    if (g.key === "hiburan" && data.bobot_teks) {
+      var note = document.createElement("p");
+      note.className = "note";
+      note.textContent = "Dihitung dengan bobot: " + data.bobot_teks.replace(/\./g, ",") + ".";
+      body.appendChild(note);
+    }
+    fitur.filter(function (f) { return f.grup === g.key; }).forEach(function (f) { body.appendChild(mkRow(f)); });
+  });
+  updateSum();
+
+
+  $("btnPredict").disabled = false; $("btnReset").disabled = false; $("btnQuit").disabled = false;
+  setConn("on", "Terhubung ke program");
+}
+
+function updateSum() {
+  var el = $("sum");
+  if (!el) return;
+  var t = 0;
+  fitur.forEach(function (f) {
+    if (f.grup === "hiburan") { var v = parseFloat(String(inputs[f.col].value).replace(",", ".")); if (isFinite(v)) t += (bobot[f.col] != null ? bobot[f.col] : 1) * v; }
+  });
+  el.innerHTML = "";
+  el.appendChild(document.createTextNode("Hiburan efektif "));
+  var b = document.createElement("b"); b.textContent = nf.format(t) + " jam";
+  el.appendChild(b); el.appendChild(document.createTextNode(" per hari"));
+}
+
+function collect() {
+  var values = {}, ok = true;
+  fitur.forEach(function (f) {
+    var raw = String(inputs[f.col].value).replace(",", ".").trim();
+    var v = parseFloat(raw), msg = "";
+    if (raw === "" || !isFinite(v)) msg = "Isi dengan angka.";
+    else if (v < f.min || v > f.max) msg = "Harus antara " + nf.format(f.min) + " dan " + nf.format(f.max) + ".";
+    errs[f.col].textContent = msg;
+    rows[f.col].classList.toggle("bad", !!msg);
+    if (msg) ok = false; else values[f.col] = v;
+  });
+  return ok ? values : null;
+}
+
+function onChange() {
+  updateSum();
+  collect();
+  if (live) { clearTimeout(timer); timer = setTimeout(predict, 200); }
+}
+
+function unitText(s) { return (s === "jam" || s === "kali") ? " " + s : ""; }
+
+function render(r) {
+  $("empty").hidden = true; $("out").hidden = false;
+  $("result").dataset.l = r.level;
+  $("verdict").textContent = "Distraksi " + NAMA[r.level];
+  $("conf").textContent = "Keyakinan model " + pf.format(r.keyakinan) + ", berdasarkan " +
+    nf.format(r.n) + " data latih dengan jalur keputusan yang sama.";
+  var bar = $("bar"), lg = $("legend");
+  bar.innerHTML = ""; lg.innerHTML = "";
+  ["rendah", "sedang", "tinggi"].forEach(function (k) {
+    var p = r.probs[k] || 0;
+    var seg = document.createElement("span");
+    seg.className = k; seg.style.width = (p * 100) + "%";
+    bar.appendChild(seg);
+    var item = document.createElement("span");
+    var dot = document.createElement("i");
+    dot.style.background = "var(--" + (k === "rendah" ? "ok" : k === "sedang" ? "mid" : "hi") + "-bar)";
+    item.appendChild(dot);
+    item.appendChild(document.createTextNode(k + " " + pf.format(p)));
+    lg.appendChild(item);
+  });
+  $("saran").textContent = r.saran;
+  var ol = $("why"); ol.innerHTML = "";
+  if (!r.jalur.length) {
+    var li0 = document.createElement("li"); li0.textContent = "Pohon langsung memutuskan tanpa pertanyaan."; ol.appendChild(li0);
+  }
+  r.jalur.forEach(function (l) {
+    var u = unitText(l.satuan);
+    var li = document.createElement("li");
+    li.textContent = l.nama + ": " + nf.format(l.nilai) + u + (l.op === "<=" ? " ≤ " : " > ") + nf.format(l.thr) + u;
+    ol.appendChild(li);
+  });
+}
+
+function predict() {
+  if (dead) return;
+  var values = collect();
+  if (!values) { setBanner("Perbaiki isian yang ditandai merah dulu."); return; }
+  setBanner("");
+  api("/api/predict", { values: values }).then(function (res) {
+    if (!res.ok) { setBanner(res.data.error || "Prediksi gagal."); return; }
+    live = true;
+    render(res.data);
+  }).catch(function () { disconnected(); });
+}
+
+function resetForm() {
+  fitur.forEach(function (f) {
+    inputs[f.col].value = f["default"]; ranges[f.col].value = f["default"];
+    errs[f.col].textContent = ""; rows[f.col].classList.remove("bad");
+  });
+  updateSum(); setBanner("");
+  if (live) predict();
+}
+
+function quit() {
+  dead = true;
+  clearInterval(beat);
+  api("/api/quit", {}).catch(function () {}).then(function () {
+    lockAll(true);
+    setConn("off", "Program dihentikan");
+    setBanner("Program sudah berhenti. Kamu boleh menutup tab ini.");
+  });
+}
+
+$("btnPredict").addEventListener("click", predict);
+$("btnReset").addEventListener("click", resetForm);
+$("btnQuit").addEventListener("click", quit);
+
+if (TOKEN === "__TO" + "KEN__") {  // dipecah supaya tidak ikut diganti server
+  setConn("off", "Tidak terhubung");
+  setBanner("Halaman ini harus dibuka lewat program Python: jalankan distraction_tracker.py, lalu pilih menu 4.");
+} else {
+  api("/api/info").then(function (res) {
+    if (!res.ok) throw new Error("ditolak");
+    build(res.data);
+    beat = setInterval(function () { api("/api/ping").catch(function () { disconnected(); }); }, 4000);
+  }).catch(function () { disconnected("Tidak bisa terhubung ke program. Jalankan menu 4 lagi, lalu muat ulang halaman ini."); });
+}
+</script>
+</body>
+</html>

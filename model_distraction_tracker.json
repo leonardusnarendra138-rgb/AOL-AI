@@ -1,0 +1,620 @@
+{
+ "app": "Distraction Tracker",
+ "features": [
+  "hiburan_efektif",
+  "study_hours_per_day",
+  "phone_usage_hours"
+ ],
+ "fitur_mentah": [
+  "social_media_hours",
+  "youtube_hours",
+  "gaming_hours",
+  "study_hours_per_day",
+  "phone_usage_hours"
+ ],
+ "labels": [
+  "rendah",
+  "sedang",
+  "tinggi"
+ ],
+ "mode": "gabungan",
+ "ambang": [
+  5.9,
+  8.96
+ ],
+ "definisi": "skor = 1 x media sosial + 0.5 x YouTube + 1 x game + 0.25 x HP - 0.5 x belajar (jam per hari; bobot dapat diubah di BOBOT); rendah <= 5.9, sedang <= 8.96, tinggi > 8.96",
+ "bobot": {
+  "social_media_hours": 1.0,
+  "youtube_hours": 0.5,
+  "gaming_hours": 1.0,
+  "phone_usage_hours": 0.25,
+  "study_hours_per_day": -0.5
+ },
+ "dataset": "student_productivity_distraction_dataset_20000.csv",
+ "evaluasi": {
+  "akurasi_uji": 0.8765,
+  "akurasi_latih": 0.8829,
+  "baseline": 0.3405,
+  "n_latih": 16000,
+  "n_uji": 4000,
+  "kedalaman": 5
+ },
+ "tree": {
+  "counts": {
+   "rendah": 5315,
+   "sedang": 5381,
+   "tinggi": 5304
+  },
+  "n": 16000,
+  "label": "sedang",
+  "f": 0,
+  "thr": 8.29,
+  "left": {
+   "counts": {
+    "rendah": 5007,
+    "sedang": 2454,
+    "tinggi": 220
+   },
+   "n": 7681,
+   "label": "rendah",
+   "f": 0,
+   "thr": 5.8125,
+   "left": {
+    "counts": {
+     "rendah": 2909,
+     "sedang": 255
+    },
+    "n": 3164,
+    "label": "rendah",
+    "f": 1,
+    "thr": 2.365,
+    "left": {
+     "counts": {
+      "sedang": 183,
+      "rendah": 410
+     },
+     "n": 593,
+     "label": "rendah",
+     "f": 2,
+     "thr": 6.015000000000001,
+     "left": {
+      "counts": {
+       "rendah": 271,
+       "sedang": 19
+      },
+      "n": 290,
+      "label": "rendah",
+      "f": 0,
+      "thr": 5.092499999999999,
+      "left": {
+       "counts": {
+        "rendah": 209,
+        "sedang": 1
+       },
+       "n": 210,
+       "label": "rendah"
+      },
+      "right": {
+       "counts": {
+        "rendah": 62,
+        "sedang": 18
+       },
+       "n": 80,
+       "label": "rendah"
+      }
+     },
+     "right": {
+      "counts": {
+       "sedang": 164,
+       "rendah": 139
+      },
+      "n": 303,
+      "label": "sedang",
+      "f": 0,
+      "thr": 4.657500000000001,
+      "left": {
+       "counts": {
+        "rendah": 133,
+        "sedang": 32
+       },
+       "n": 165,
+       "label": "rendah"
+      },
+      "right": {
+       "counts": {
+        "sedang": 132,
+        "rendah": 6
+       },
+       "n": 138,
+       "label": "sedang"
+      }
+     }
+    },
+    "right": {
+     "counts": {
+      "rendah": 2499,
+      "sedang": 72
+     },
+     "n": 2571,
+     "label": "rendah",
+     "f": 1,
+     "thr": 4.025,
+     "left": {
+      "counts": {
+       "sedang": 64,
+       "rendah": 492
+      },
+      "n": 556,
+      "label": "rendah",
+      "f": 2,
+      "thr": 9.335,
+      "left": {
+       "counts": {
+        "rendah": 412,
+        "sedang": 10
+       },
+       "n": 422,
+       "label": "rendah"
+      },
+      "right": {
+       "counts": {
+        "sedang": 54,
+        "rendah": 80
+       },
+       "n": 134,
+       "label": "rendah"
+      }
+     },
+     "right": {
+      "counts": {
+       "rendah": 2007,
+       "sedang": 8
+      },
+      "n": 2015,
+      "label": "rendah",
+      "f": 0,
+      "thr": 5.5825,
+      "left": {
+       "counts": {
+        "rendah": 1805
+       },
+       "n": 1805,
+       "label": "rendah"
+      },
+      "right": {
+       "counts": {
+        "rendah": 202,
+        "sedang": 8
+       },
+       "n": 210,
+       "label": "rendah"
+      }
+     }
+    }
+   },
+   "right": {
+    "counts": {
+     "sedang": 2199,
+     "rendah": 2098,
+     "tinggi": 220
+    },
+    "n": 4517,
+    "label": "sedang",
+    "f": 1,
+    "thr": 5.445,
+    "left": {
+     "counts": {
+      "rendah": 386,
+      "tinggi": 220,
+      "sedang": 1750
+     },
+     "n": 2356,
+     "label": "sedang",
+     "f": 2,
+     "thr": 4.035,
+     "left": {
+      "counts": {
+       "rendah": 284,
+       "sedang": 441
+      },
+      "n": 725,
+      "label": "sedang",
+      "f": 0,
+      "thr": 7.0425,
+      "left": {
+       "counts": {
+        "rendah": 223,
+        "sedang": 104
+       },
+       "n": 327,
+       "label": "rendah"
+      },
+      "right": {
+       "counts": {
+        "sedang": 337,
+        "rendah": 61
+       },
+       "n": 398,
+       "label": "sedang"
+      }
+     },
+     "right": {
+      "counts": {
+       "tinggi": 220,
+       "sedang": 1309,
+       "rendah": 102
+      },
+      "n": 1631,
+      "label": "sedang",
+      "f": 1,
+      "thr": 2.085,
+      "left": {
+       "counts": {
+        "tinggi": 173,
+        "sedang": 350
+       },
+       "n": 523,
+       "label": "sedang"
+      },
+      "right": {
+       "counts": {
+        "sedang": 959,
+        "rendah": 102,
+        "tinggi": 47
+       },
+       "n": 1108,
+       "label": "sedang"
+      }
+     }
+    },
+    "right": {
+     "counts": {
+      "sedang": 449,
+      "rendah": 1712
+     },
+     "n": 2161,
+     "label": "rendah",
+     "f": 2,
+     "thr": 7.805,
+     "left": {
+      "counts": {
+       "rendah": 1232,
+       "sedang": 80
+      },
+      "n": 1312,
+      "label": "rendah",
+      "f": 0,
+      "thr": 7.7675,
+      "left": {
+       "counts": {
+        "rendah": 983,
+        "sedang": 12
+       },
+       "n": 995,
+       "label": "rendah"
+      },
+      "right": {
+       "counts": {
+        "rendah": 249,
+        "sedang": 68
+       },
+       "n": 317,
+       "label": "rendah"
+      }
+     },
+     "right": {
+      "counts": {
+       "sedang": 369,
+       "rendah": 480
+      },
+      "n": 849,
+      "label": "rendah",
+      "f": 0,
+      "thr": 7.390000000000001,
+      "left": {
+       "counts": {
+        "sedang": 92,
+        "rendah": 409
+       },
+       "n": 501,
+       "label": "rendah"
+      },
+      "right": {
+       "counts": {
+        "sedang": 277,
+        "rendah": 71
+       },
+       "n": 348,
+       "label": "sedang"
+      }
+     }
+    }
+   }
+  },
+  "right": {
+   "counts": {
+    "tinggi": 5084,
+    "sedang": 2927,
+    "rendah": 308
+   },
+   "n": 8319,
+   "label": "tinggi",
+   "f": 0,
+   "thr": 10.6175,
+   "left": {
+    "counts": {
+     "tinggi": 1608,
+     "sedang": 2391,
+     "rendah": 308
+    },
+    "n": 4307,
+    "label": "sedang",
+    "f": 1,
+    "thr": 4.595,
+    "left": {
+     "counts": {
+      "tinggi": 1356,
+      "sedang": 567
+     },
+     "n": 1923,
+     "label": "tinggi",
+     "f": 2,
+     "thr": 5.1850000000000005,
+     "left": {
+      "counts": {
+       "tinggi": 387,
+       "sedang": 460
+      },
+      "n": 847,
+      "label": "sedang",
+      "f": 0,
+      "thr": 9.3875,
+      "left": {
+       "counts": {
+        "sedang": 358,
+        "tinggi": 78
+       },
+       "n": 436,
+       "label": "sedang"
+      },
+      "right": {
+       "counts": {
+        "tinggi": 309,
+        "sedang": 102
+       },
+       "n": 411,
+       "label": "tinggi"
+      }
+     },
+     "right": {
+      "counts": {
+       "tinggi": 969,
+       "sedang": 107
+      },
+      "n": 1076,
+      "label": "tinggi",
+      "f": 0,
+      "thr": 9.0125,
+      "left": {
+       "counts": {
+        "sedang": 89,
+        "tinggi": 274
+       },
+       "n": 363,
+       "label": "tinggi"
+      },
+      "right": {
+       "counts": {
+        "tinggi": 695,
+        "sedang": 18
+       },
+       "n": 713,
+       "label": "tinggi"
+      }
+     }
+    },
+    "right": {
+     "counts": {
+      "sedang": 1824,
+      "rendah": 308,
+      "tinggi": 252
+     },
+     "n": 2384,
+     "label": "sedang",
+     "f": 2,
+     "thr": 3.6950000000000003,
+     "left": {
+      "counts": {
+       "sedang": 440,
+       "rendah": 224,
+       "tinggi": 1
+      },
+      "n": 665,
+      "label": "sedang",
+      "f": 1,
+      "thr": 7.12,
+      "left": {
+       "counts": {
+        "sedang": 305,
+        "rendah": 21,
+        "tinggi": 1
+       },
+       "n": 327,
+       "label": "sedang"
+      },
+      "right": {
+       "counts": {
+        "rendah": 203,
+        "sedang": 135
+       },
+       "n": 338,
+       "label": "rendah"
+      }
+     },
+     "right": {
+      "counts": {
+       "sedang": 1384,
+       "tinggi": 251,
+       "rendah": 84
+      },
+      "n": 1719,
+      "label": "sedang",
+      "f": 1,
+      "thr": 6.175,
+      "left": {
+       "counts": {
+        "sedang": 332,
+        "tinggi": 182
+       },
+       "n": 514,
+       "label": "sedang"
+      },
+      "right": {
+       "counts": {
+        "sedang": 1052,
+        "tinggi": 69,
+        "rendah": 84
+       },
+       "n": 1205,
+       "label": "sedang"
+      }
+     }
+    }
+   },
+   "right": {
+    "counts": {
+     "tinggi": 3476,
+     "sedang": 536
+    },
+    "n": 4012,
+    "label": "tinggi",
+    "f": 1,
+    "thr": 7.035,
+    "left": {
+     "counts": {
+      "tinggi": 2651,
+      "sedang": 68
+     },
+     "n": 2719,
+     "label": "tinggi",
+     "f": 2,
+     "thr": 3.245,
+     "left": {
+      "counts": {
+       "tinggi": 576,
+       "sedang": 57
+      },
+      "n": 633,
+      "label": "tinggi",
+      "f": 1,
+      "thr": 4.995,
+      "left": {
+       "counts": {
+        "tinggi": 433,
+        "sedang": 2
+       },
+       "n": 435,
+       "label": "tinggi"
+      },
+      "right": {
+       "counts": {
+        "tinggi": 143,
+        "sedang": 55
+       },
+       "n": 198,
+       "label": "tinggi"
+      }
+     },
+     "right": {
+      "counts": {
+       "tinggi": 2075,
+       "sedang": 11
+      },
+      "n": 2086,
+      "label": "tinggi",
+      "f": 1,
+      "thr": 6.305,
+      "left": {
+       "counts": {
+        "tinggi": 1870,
+        "sedang": 1
+       },
+       "n": 1871,
+       "label": "tinggi"
+      },
+      "right": {
+       "counts": {
+        "tinggi": 205,
+        "sedang": 10
+       },
+       "n": 215,
+       "label": "tinggi"
+      }
+     }
+    },
+    "right": {
+     "counts": {
+      "tinggi": 825,
+      "sedang": 468
+     },
+     "n": 1293,
+     "label": "tinggi",
+     "f": 0,
+     "thr": 12.530000000000001,
+     "left": {
+      "counts": {
+       "tinggi": 338,
+       "sedang": 440
+      },
+      "n": 778,
+      "label": "sedang",
+      "f": 2,
+      "thr": 6.52,
+      "left": {
+       "counts": {
+        "tinggi": 65,
+        "sedang": 365
+       },
+       "n": 430,
+       "label": "sedang"
+      },
+      "right": {
+       "counts": {
+        "tinggi": 273,
+        "sedang": 75
+       },
+       "n": 348,
+       "label": "tinggi"
+      }
+     },
+     "right": {
+      "counts": {
+       "tinggi": 487,
+       "sedang": 28
+      },
+      "n": 515,
+      "label": "tinggi",
+      "f": 2,
+      "thr": 2.3499999999999996,
+      "left": {
+       "counts": {
+        "tinggi": 56,
+        "sedang": 25
+       },
+       "n": 81,
+       "label": "tinggi"
+      },
+      "right": {
+       "counts": {
+        "tinggi": 431,
+        "sedang": 3
+       },
+       "n": 434,
+       "label": "tinggi"
+      }
+     }
+    }
+   }
+  }
+ }
+}
