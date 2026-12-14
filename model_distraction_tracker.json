@@ -1,620 +1,337 @@
 {
- "app": "Distraction Tracker",
- "features": [
-  "hiburan_efektif",
-  "study_hours_per_day",
-  "phone_usage_hours"
- ],
- "fitur_mentah": [
-  "social_media_hours",
-  "youtube_hours",
-  "gaming_hours",
-  "study_hours_per_day",
-  "phone_usage_hours"
- ],
- "labels": [
-  "rendah",
-  "sedang",
-  "tinggi"
- ],
- "mode": "gabungan",
- "ambang": [
-  5.9,
-  8.96
- ],
- "definisi": "skor = 1 x media sosial + 0.5 x YouTube + 1 x game + 0.25 x HP - 0.5 x belajar (jam per hari; bobot dapat diubah di BOBOT); rendah <= 5.9, sedang <= 8.96, tinggi > 8.96",
- "bobot": {
-  "social_media_hours": 1.0,
-  "youtube_hours": 0.5,
-  "gaming_hours": 1.0,
-  "phone_usage_hours": 0.25,
-  "study_hours_per_day": -0.5
- },
- "dataset": "student_productivity_distraction_dataset_20000.csv",
- "evaluasi": {
-  "akurasi_uji": 0.8765,
-  "akurasi_latih": 0.8829,
-  "baseline": 0.3405,
-  "n_latih": 16000,
-  "n_uji": 4000,
-  "kedalaman": 5
- },
- "tree": {
-  "counts": {
-   "rendah": 5315,
-   "sedang": 5381,
-   "tinggi": 5304
+  "app_name": "Fokusly",
+  "dataset": "student_productivity_distraction_dataset_20000.csv",
+  "rows": 20000,
+  "train_rows": 16000,
+  "test_rows": 4000,
+  "trained_at": "2026-12-14T14:44:56.308873+00:00",
+  "random_seed": 42,
+  "test_size": 0.2,
+  "labels": [
+    "rendah",
+    "sedang",
+    "tinggi"
+  ],
+  "features": [
+    {
+      "key": "study_hours_per_day",
+      "label": "Jam belajar",
+      "unit": "jam/hari",
+      "min": 0,
+      "max": 16,
+      "step": 0.5,
+      "default": 4.5,
+      "median": 5.25,
+      "mean": 5.25,
+      "importance": 3.64469
+    },
+    {
+      "key": "sleep_hours",
+      "label": "Waktu tidur",
+      "unit": "jam/hari",
+      "min": 0,
+      "max": 16,
+      "step": 0.5,
+      "default": 7.0,
+      "median": 6.51,
+      "mean": 6.52,
+      "importance": 0.02678
+    },
+    {
+      "key": "phone_usage_hours",
+      "label": "Pemakaian HP",
+      "unit": "jam/hari",
+      "min": 0,
+      "max": 16,
+      "step": 0.5,
+      "default": 5.0,
+      "median": 6.24,
+      "mean": 6.25,
+      "importance": 4.38056
+    },
+    {
+      "key": "social_media_hours",
+      "label": "Media sosial",
+      "unit": "jam/hari",
+      "min": 0,
+      "max": 16,
+      "step": 0.5,
+      "default": 2.5,
+      "median": 4.01,
+      "mean": 4.0,
+      "importance": 8.73207
+    },
+    {
+      "key": "youtube_hours",
+      "label": "YouTube",
+      "unit": "jam/hari",
+      "min": 0,
+      "max": 16,
+      "step": 0.5,
+      "default": 2.0,
+      "median": 2.98,
+      "mean": 2.99,
+      "importance": 6.53275
+    },
+    {
+      "key": "gaming_hours",
+      "label": "Gaming",
+      "unit": "jam/hari",
+      "min": 0,
+      "max": 16,
+      "step": 0.5,
+      "default": 1.5,
+      "median": 2.97,
+      "mean": 2.99,
+      "importance": 6.59639
+    },
+    {
+      "key": "breaks_per_day",
+      "label": "Jeda dalam sehari",
+      "unit": "kali/hari",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 5,
+      "median": 8.0,
+      "mean": 7.54,
+      "importance": 0.02441
+    },
+    {
+      "key": "stress_level",
+      "label": "Tingkat stres",
+      "unit": "skala 1–10",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 5,
+      "median": 5.0,
+      "mean": 5.48,
+      "importance": 0.01115
+    },
+    {
+      "key": "exercise_minutes",
+      "label": "Olahraga",
+      "unit": "menit/hari",
+      "min": 0,
+      "max": 300,
+      "step": 5,
+      "default": 30,
+      "median": 60.0,
+      "mean": 59.65,
+      "importance": 0.01852
+    },
+    {
+      "key": "attendance_percentage",
+      "label": "Kehadiran",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 80,
+      "median": 69.98,
+      "mean": 69.95,
+      "importance": 0.01994
+    }
+  ],
+  "class_distribution": {
+    "rendah": 6668,
+    "sedang": 6667,
+    "tinggi": 6665
   },
-  "n": 16000,
-  "label": "sedang",
-  "f": 0,
-  "thr": 8.29,
-  "left": {
-   "counts": {
-    "rendah": 5007,
-    "sedang": 2454,
-    "tinggi": 220
-   },
-   "n": 7681,
-   "label": "rendah",
-   "f": 0,
-   "thr": 5.8125,
-   "left": {
-    "counts": {
-     "rendah": 2909,
-     "sedang": 255
+  "proxy_score_cut_points": [
+    8.69,
+    11.97
+  ],
+  "label_definition": "Skor proxy = media sosial + YouTube + gaming + 0,35×pemakaian HP − 0,35×jam belajar. Tertile terbawah = risiko rendah; tengah = sedang; tertinggi = tinggi.",
+  "warning_threshold": 70,
+  "chosen_model": "Logistic Regression",
+  "model_reason": "Model dengan macro-F1 tertinggi pada data uji proxy; kontribusi koefisien per fitur digunakan untuk menjelaskan prediksi.",
+  "model_comparison": [
+    {
+      "name": "Decision Tree",
+      "accuracy": 0.7065,
+      "macro_f1": 0.7017,
+      "balanced_accuracy": 0.7065,
+      "macro_precision": 0.6995,
+      "macro_recall": 0.7065,
+      "confusion_matrix": [
+        [
+          1071,
+          252,
+          11
+        ],
+        [
+          354,
+          679,
+          300
+        ],
+        [
+          15,
+          242,
+          1076
+        ]
+      ]
     },
-    "n": 3164,
-    "label": "rendah",
-    "f": 1,
-    "thr": 2.365,
-    "left": {
-     "counts": {
-      "sedang": 183,
-      "rendah": 410
-     },
-     "n": 593,
-     "label": "rendah",
-     "f": 2,
-     "thr": 6.015000000000001,
-     "left": {
-      "counts": {
-       "rendah": 271,
-       "sedang": 19
-      },
-      "n": 290,
-      "label": "rendah",
-      "f": 0,
-      "thr": 5.092499999999999,
-      "left": {
-       "counts": {
-        "rendah": 209,
-        "sedang": 1
-       },
-       "n": 210,
-       "label": "rendah"
-      },
-      "right": {
-       "counts": {
-        "rendah": 62,
-        "sedang": 18
-       },
-       "n": 80,
-       "label": "rendah"
-      }
-     },
-     "right": {
-      "counts": {
-       "sedang": 164,
-       "rendah": 139
-      },
-      "n": 303,
-      "label": "sedang",
-      "f": 0,
-      "thr": 4.657500000000001,
-      "left": {
-       "counts": {
-        "rendah": 133,
-        "sedang": 32
-       },
-       "n": 165,
-       "label": "rendah"
-      },
-      "right": {
-       "counts": {
-        "sedang": 132,
-        "rendah": 6
-       },
-       "n": 138,
-       "label": "sedang"
-      }
-     }
+    {
+      "name": "Random Forest",
+      "accuracy": 0.9008,
+      "macro_f1": 0.9015,
+      "balanced_accuracy": 0.9007,
+      "macro_precision": 0.9034,
+      "macro_recall": 0.9007,
+      "confusion_matrix": [
+        [
+          1208,
+          126,
+          0
+        ],
+        [
+          80,
+          1181,
+          72
+        ],
+        [
+          0,
+          119,
+          1214
+        ]
+      ]
     },
-    "right": {
-     "counts": {
-      "rendah": 2499,
-      "sedang": 72
-     },
-     "n": 2571,
-     "label": "rendah",
-     "f": 1,
-     "thr": 4.025,
-     "left": {
-      "counts": {
-       "sedang": 64,
-       "rendah": 492
-      },
-      "n": 556,
-      "label": "rendah",
-      "f": 2,
-      "thr": 9.335,
-      "left": {
-       "counts": {
-        "rendah": 412,
-        "sedang": 10
-       },
-       "n": 422,
-       "label": "rendah"
-      },
-      "right": {
-       "counts": {
-        "sedang": 54,
-        "rendah": 80
-       },
-       "n": 134,
-       "label": "rendah"
-      }
-     },
-     "right": {
-      "counts": {
-       "rendah": 2007,
-       "sedang": 8
-      },
-      "n": 2015,
-      "label": "rendah",
-      "f": 0,
-      "thr": 5.5825,
-      "left": {
-       "counts": {
-        "rendah": 1805
-       },
-       "n": 1805,
-       "label": "rendah"
-      },
-      "right": {
-       "counts": {
-        "rendah": 202,
-        "sedang": 8
-       },
-       "n": 210,
-       "label": "rendah"
-      }
-     }
+    {
+      "name": "Logistic Regression",
+      "accuracy": 0.9972,
+      "macro_f1": 0.9973,
+      "balanced_accuracy": 0.9973,
+      "macro_precision": 0.9973,
+      "macro_recall": 0.9973,
+      "confusion_matrix": [
+        [
+          1330,
+          4,
+          0
+        ],
+        [
+          2,
+          1330,
+          1
+        ],
+        [
+          0,
+          4,
+          1329
+        ]
+      ]
     }
-   },
-   "right": {
-    "counts": {
-     "sedang": 2199,
-     "rendah": 2098,
-     "tinggi": 220
+  ],
+  "feature_importance": [
+    {
+      "key": "social_media_hours",
+      "label": "Media sosial",
+      "importance": 8.73207
     },
-    "n": 4517,
-    "label": "sedang",
-    "f": 1,
-    "thr": 5.445,
-    "left": {
-     "counts": {
-      "rendah": 386,
-      "tinggi": 220,
-      "sedang": 1750
-     },
-     "n": 2356,
-     "label": "sedang",
-     "f": 2,
-     "thr": 4.035,
-     "left": {
-      "counts": {
-       "rendah": 284,
-       "sedang": 441
-      },
-      "n": 725,
-      "label": "sedang",
-      "f": 0,
-      "thr": 7.0425,
-      "left": {
-       "counts": {
-        "rendah": 223,
-        "sedang": 104
-       },
-       "n": 327,
-       "label": "rendah"
-      },
-      "right": {
-       "counts": {
-        "sedang": 337,
-        "rendah": 61
-       },
-       "n": 398,
-       "label": "sedang"
-      }
-     },
-     "right": {
-      "counts": {
-       "tinggi": 220,
-       "sedang": 1309,
-       "rendah": 102
-      },
-      "n": 1631,
-      "label": "sedang",
-      "f": 1,
-      "thr": 2.085,
-      "left": {
-       "counts": {
-        "tinggi": 173,
-        "sedang": 350
-       },
-       "n": 523,
-       "label": "sedang"
-      },
-      "right": {
-       "counts": {
-        "sedang": 959,
-        "rendah": 102,
-        "tinggi": 47
-       },
-       "n": 1108,
-       "label": "sedang"
-      }
-     }
+    {
+      "key": "gaming_hours",
+      "label": "Gaming",
+      "importance": 6.59639
     },
-    "right": {
-     "counts": {
-      "sedang": 449,
-      "rendah": 1712
-     },
-     "n": 2161,
-     "label": "rendah",
-     "f": 2,
-     "thr": 7.805,
-     "left": {
-      "counts": {
-       "rendah": 1232,
-       "sedang": 80
-      },
-      "n": 1312,
-      "label": "rendah",
-      "f": 0,
-      "thr": 7.7675,
-      "left": {
-       "counts": {
-        "rendah": 983,
-        "sedang": 12
-       },
-       "n": 995,
-       "label": "rendah"
-      },
-      "right": {
-       "counts": {
-        "rendah": 249,
-        "sedang": 68
-       },
-       "n": 317,
-       "label": "rendah"
-      }
-     },
-     "right": {
-      "counts": {
-       "sedang": 369,
-       "rendah": 480
-      },
-      "n": 849,
-      "label": "rendah",
-      "f": 0,
-      "thr": 7.390000000000001,
-      "left": {
-       "counts": {
-        "sedang": 92,
-        "rendah": 409
-       },
-       "n": 501,
-       "label": "rendah"
-      },
-      "right": {
-       "counts": {
-        "sedang": 277,
-        "rendah": 71
-       },
-       "n": 348,
-       "label": "sedang"
-      }
-     }
+    {
+      "key": "youtube_hours",
+      "label": "YouTube",
+      "importance": 6.53275
+    },
+    {
+      "key": "phone_usage_hours",
+      "label": "Pemakaian HP",
+      "importance": 4.38056
+    },
+    {
+      "key": "study_hours_per_day",
+      "label": "Jam belajar",
+      "importance": 3.64469
+    },
+    {
+      "key": "sleep_hours",
+      "label": "Waktu tidur",
+      "importance": 0.02678
+    },
+    {
+      "key": "breaks_per_day",
+      "label": "Jeda dalam sehari",
+      "importance": 0.02441
+    },
+    {
+      "key": "attendance_percentage",
+      "label": "Kehadiran",
+      "importance": 0.01994
+    },
+    {
+      "key": "exercise_minutes",
+      "label": "Olahraga",
+      "importance": 0.01852
+    },
+    {
+      "key": "stress_level",
+      "label": "Tingkat stres",
+      "importance": 0.01115
     }
-   }
-  },
-  "right": {
-   "counts": {
-    "tinggi": 5084,
-    "sedang": 2927,
-    "rendah": 308
-   },
-   "n": 8319,
-   "label": "tinggi",
-   "f": 0,
-   "thr": 10.6175,
-   "left": {
-    "counts": {
-     "tinggi": 1608,
-     "sedang": 2391,
-     "rendah": 308
+  ],
+  "confusion_matrix_labels": [
+    "rendah",
+    "sedang",
+    "tinggi"
+  ],
+  "ethics": [
+    "Dataset tidak menyediakan kolom tingkat distraksi yang diamati langsung. Label model dibentuk dari rubric proxy penggunaan hiburan digital, HP, dan jam belajar; ini bukan ground truth atau diagnosis.",
+    "Model tidak menerima nama, ID mahasiswa, gender, usia, nilai akhir, atau productivity score sebagai fitur.",
+    "Isian saat demo hanya diproses sementara di komputer lokal dan tidak disimpan ke riwayat pengguna.",
+    "Hasil memberi indikasi pola kebiasaan, bukan diagnosis atau penilaian kemampuan seseorang."
+  ],
+  "demo_profiles": [
+    {
+      "name": "Hari lebih seimbang",
+      "values": {
+        "study_hours_per_day": 5.5,
+        "sleep_hours": 7.5,
+        "phone_usage_hours": 3.5,
+        "social_media_hours": 1.5,
+        "youtube_hours": 1.0,
+        "gaming_hours": 0.5,
+        "breaks_per_day": 5,
+        "stress_level": 3,
+        "exercise_minutes": 35,
+        "attendance_percentage": 92
+      }
     },
-    "n": 4307,
-    "label": "sedang",
-    "f": 1,
-    "thr": 4.595,
-    "left": {
-     "counts": {
-      "tinggi": 1356,
-      "sedang": 567
-     },
-     "n": 1923,
-     "label": "tinggi",
-     "f": 2,
-     "thr": 5.1850000000000005,
-     "left": {
-      "counts": {
-       "tinggi": 387,
-       "sedang": 460
-      },
-      "n": 847,
-      "label": "sedang",
-      "f": 0,
-      "thr": 9.3875,
-      "left": {
-       "counts": {
-        "sedang": 358,
-        "tinggi": 78
-       },
-       "n": 436,
-       "label": "sedang"
-      },
-      "right": {
-       "counts": {
-        "tinggi": 309,
-        "sedang": 102
-       },
-       "n": 411,
-       "label": "tinggi"
+    {
+      "name": "Banyak waktu di layar",
+      "values": {
+        "study_hours_per_day": 2.5,
+        "sleep_hours": 5.5,
+        "phone_usage_hours": 10.0,
+        "social_media_hours": 5.5,
+        "youtube_hours": 4.5,
+        "gaming_hours": 3.5,
+        "breaks_per_day": 2,
+        "stress_level": 8,
+        "exercise_minutes": 5,
+        "attendance_percentage": 58
       }
-     },
-     "right": {
-      "counts": {
-       "tinggi": 969,
-       "sedang": 107
-      },
-      "n": 1076,
-      "label": "tinggi",
-      "f": 0,
-      "thr": 9.0125,
-      "left": {
-       "counts": {
-        "sedang": 89,
-        "tinggi": 274
-       },
-       "n": 363,
-       "label": "tinggi"
-      },
-      "right": {
-       "counts": {
-        "tinggi": 695,
-        "sedang": 18
-       },
-       "n": 713,
-       "label": "tinggi"
-      }
-     }
     },
-    "right": {
-     "counts": {
-      "sedang": 1824,
-      "rendah": 308,
-      "tinggi": 252
-     },
-     "n": 2384,
-     "label": "sedang",
-     "f": 2,
-     "thr": 3.6950000000000003,
-     "left": {
-      "counts": {
-       "sedang": 440,
-       "rendah": 224,
-       "tinggi": 1
-      },
-      "n": 665,
-      "label": "sedang",
-      "f": 1,
-      "thr": 7.12,
-      "left": {
-       "counts": {
-        "sedang": 305,
-        "rendah": 21,
-        "tinggi": 1
-       },
-       "n": 327,
-       "label": "sedang"
-      },
-      "right": {
-       "counts": {
-        "rendah": 203,
-        "sedang": 135
-       },
-       "n": 338,
-       "label": "rendah"
+    {
+      "name": "Belajar lama, tetap butuh jeda",
+      "values": {
+        "study_hours_per_day": 8.0,
+        "sleep_hours": 6.5,
+        "phone_usage_hours": 6.0,
+        "social_media_hours": 2.0,
+        "youtube_hours": 1.5,
+        "gaming_hours": 1.0,
+        "breaks_per_day": 3,
+        "stress_level": 7,
+        "exercise_minutes": 10,
+        "attendance_percentage": 78
       }
-     },
-     "right": {
-      "counts": {
-       "sedang": 1384,
-       "tinggi": 251,
-       "rendah": 84
-      },
-      "n": 1719,
-      "label": "sedang",
-      "f": 1,
-      "thr": 6.175,
-      "left": {
-       "counts": {
-        "sedang": 332,
-        "tinggi": 182
-       },
-       "n": 514,
-       "label": "sedang"
-      },
-      "right": {
-       "counts": {
-        "sedang": 1052,
-        "tinggi": 69,
-        "rendah": 84
-       },
-       "n": 1205,
-       "label": "sedang"
-      }
-     }
     }
-   },
-   "right": {
-    "counts": {
-     "tinggi": 3476,
-     "sedang": 536
-    },
-    "n": 4012,
-    "label": "tinggi",
-    "f": 1,
-    "thr": 7.035,
-    "left": {
-     "counts": {
-      "tinggi": 2651,
-      "sedang": 68
-     },
-     "n": 2719,
-     "label": "tinggi",
-     "f": 2,
-     "thr": 3.245,
-     "left": {
-      "counts": {
-       "tinggi": 576,
-       "sedang": 57
-      },
-      "n": 633,
-      "label": "tinggi",
-      "f": 1,
-      "thr": 4.995,
-      "left": {
-       "counts": {
-        "tinggi": 433,
-        "sedang": 2
-       },
-       "n": 435,
-       "label": "tinggi"
-      },
-      "right": {
-       "counts": {
-        "tinggi": 143,
-        "sedang": 55
-       },
-       "n": 198,
-       "label": "tinggi"
-      }
-     },
-     "right": {
-      "counts": {
-       "tinggi": 2075,
-       "sedang": 11
-      },
-      "n": 2086,
-      "label": "tinggi",
-      "f": 1,
-      "thr": 6.305,
-      "left": {
-       "counts": {
-        "tinggi": 1870,
-        "sedang": 1
-       },
-       "n": 1871,
-       "label": "tinggi"
-      },
-      "right": {
-       "counts": {
-        "tinggi": 205,
-        "sedang": 10
-       },
-       "n": 215,
-       "label": "tinggi"
-      }
-     }
-    },
-    "right": {
-     "counts": {
-      "tinggi": 825,
-      "sedang": 468
-     },
-     "n": 1293,
-     "label": "tinggi",
-     "f": 0,
-     "thr": 12.530000000000001,
-     "left": {
-      "counts": {
-       "tinggi": 338,
-       "sedang": 440
-      },
-      "n": 778,
-      "label": "sedang",
-      "f": 2,
-      "thr": 6.52,
-      "left": {
-       "counts": {
-        "tinggi": 65,
-        "sedang": 365
-       },
-       "n": 430,
-       "label": "sedang"
-      },
-      "right": {
-       "counts": {
-        "tinggi": 273,
-        "sedang": 75
-       },
-       "n": 348,
-       "label": "tinggi"
-      }
-     },
-     "right": {
-      "counts": {
-       "tinggi": 487,
-       "sedang": 28
-      },
-      "n": 515,
-      "label": "tinggi",
-      "f": 2,
-      "thr": 2.3499999999999996,
-      "left": {
-       "counts": {
-        "tinggi": 56,
-        "sedang": 25
-       },
-       "n": 81,
-       "label": "tinggi"
-      },
-      "right": {
-       "counts": {
-        "tinggi": 431,
-        "sedang": 3
-       },
-       "n": 434,
-       "label": "tinggi"
-      }
-     }
-    }
-   }
-  }
- }
+  ]
 }

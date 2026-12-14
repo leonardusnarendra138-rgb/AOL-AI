@@ -1,34 +1,41 @@
-# Distraction Tracker
+# Fokusly — Distraction Awareness Studio
 
-Aplikasi sederhana untuk mengklasifikasikan tingkat distraksi belajar menggunakan model Decision Tree. Antarmuka tersedia lewat browser lokal, dan aplikasi juga dapat dijalankan dari command line.
+Fokusly adalah MVP aplikasi edukasi untuk membantu mahasiswa mengenali paparan kebiasaan digital yang berpotensi mengganggu sesi belajar. Aplikasi melatih beberapa model dari dataset yang disediakan, memperkirakan risiko proxy tiga tingkat, menjelaskan sinyal model, dan menyediakan timer sesi fokus.
 
-## Isi proyek
+## Jalankan aplikasi
 
-- `distraction_tracker.py` — aplikasi, menu CLI, pelatihan model, demo, dan server UI lokal.
-- `ui_distraction_tracker.html` — antarmuka web.
-- `student_productivity_distraction_dataset_20000.csv` — dataset yang dipakai aplikasi.
-- `model_distraction_tracker.json` — model tersimpan.
-- `aturan_pohon_distraction_tracker.txt` — aturan pohon keputusan.
-
-## Menjalankan
-
-Perlu Python 3.10 atau lebih baru. Aplikasi menggunakan pustaka standar Python, jadi tidak perlu memasang paket tambahan.
+Gunakan Python 3.11 atau lebih baru. Di Windows, buat environment proyek dan pasang dependensinya:
 
 ```powershell
+py -3 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
 python distraction_tracker.py
 ```
 
-Perintah lain:
+Browser terbuka otomatis. Aplikasi hanya mendengarkan koneksi lokal `127.0.0.1`. Tekan `Ctrl+C` pada terminal untuk menghentikannya.
+
+Jika memakai Anaconda/Miniconda:
 
 ```powershell
-python distraction_tracker.py info
-python distraction_tracker.py demo
-python distraction_tracker.py ui
-python distraction_tracker.py train
+conda create -n fokusly python=3.14 flask scikit-learn joblib numpy
+conda activate fokusly
+python distraction_tracker.py
 ```
 
-Perintah `train` melatih ulang model dari file CSV default dan memperbarui file model serta aturan pohon.
+Saat model belum tersedia, aplikasi melatihnya dari CSV pada peluncuran pertama. Untuk melatih ulang secara manual setelah mengganti dataset:
 
-## Catatan
+```powershell
+python train_model.py
+```
 
-UI dijalankan hanya pada komputer lokal (`127.0.0.1`). Dataset dan model disimpan di folder proyek yang sama dengan script.
+## Cara kerja AI
+
+- Dataset tidak memiliki label gangguan fokus yang diamati langsung. Karena itu proyek mendefinisikan skor proxy secara terbuka: media sosial + YouTube + gaming + 0,35 × pemakaian HP − 0,35 × jam belajar. Tiga kelas dibentuk dari tertile skor tersebut. Ini mengukur paparan digital relatif, bukan gangguan fokus aktual.
+- Sepuluh kebiasaan yang tersedia saat prediksi adalah jam belajar, tidur, pemakaian HP, media sosial, YouTube, gaming, jumlah jeda, tingkat stres, olahraga, dan persentase kehadiran.
+- Data dibagi secara stratified menjadi 80% data latih dan 20% data uji dengan random seed 42.
+- Decision Tree, Random Forest, dan Logistic Regression dibandingkan memakai accuracy, macro-F1, dan balanced accuracy. Logistic Regression dipakai untuk hasil utama karena memperoleh skor uji terbaik; kontribusi koefisien fitur ditampilkan sebagai penjelasan.
+- `focus_score`, identitas, usia, gender, nilai akhir, dan `productivity_score` tidak menjadi fitur maupun label. Indeks risiko merupakan ringkasan probabilitas kelas: `100 × (P(risiko tinggi) + 0,5 × P(risiko sedang))`. Pengguna dapat mengubah ambang pengingat di halaman analisis.
+
+Baca [Panduan Pengguna dan Demo](PANDUAN_PENGGUNA.md) untuk penjelasan presentasi, batasan model, dan pertimbangan etik.
